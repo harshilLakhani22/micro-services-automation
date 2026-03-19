@@ -1,0 +1,24 @@
+{
+  "name": "@hr/job-posting",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node -r tsconfig-paths/register src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test:generate": "ts-node -r tsconfig-paths/register src/test.ts"
+  },
+  "dependencies": {
+    "@hr/config": "*",
+    "@hr/database": "*",
+    "@hr/types": "*",
+    "@hr/utils": "*",
+    "puppeteer": "^24.37.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.0.0",
+    "tsconfig-paths": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

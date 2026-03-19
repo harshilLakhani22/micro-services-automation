@@ -1,0 +1,25 @@
+{
+  "name": "@hr/communication",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node -r tsconfig-paths/register src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@hr/config": "*",
+    "@hr/database": "*",
+    "@hr/types": "*",
+    "@hr/utils": "*",
+    "imapflow": "^1.0.0",
+    "mailparser": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.0.0",
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.0.0",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.0.0"
+  }
+}

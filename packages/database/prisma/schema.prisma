@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Candidate {
+  id               String          @id @default(uuid())
+  source           Source
+  rawFileUrl       String?
+  fullName         String
+  email            String?
+  phone            String?
+  location         String?
+  experienceYears  Float?
+  currentRole      String?
+  skills           String[]
+  workExperience   Json?
+  education        Json?
+  languages        String[]
+  summary          String?
+  aiSummary        String?
+  waPhone          String?
+  waChatType       ChatType?
+  waChatId         String?
+  linkedinUrl      String?
+  aiScore          Float?
+  status           Status          @default(NEW)
+  jobRequirementId String?
+  jobRequirement   JobRequirement? @relation(fields: [jobRequirementId], references: [id])
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([email])
+  @@index([waPhone])
+  @@index([status])
+  @@index([source])
+}
+
+model JobRequirement {
+  id             String         @id @default(uuid())
+  title          String
+  description    String
+  skills         String[]
+  experienceMin  Int            @default(0)
+  experienceMax  Int            @default(0)
+  experience     Int            @default(0)        // kept for backward compat
+  location       String?
+  budget         String?
+  salaryRange    String?
+  jobType        JobType        @default(FULL_TIME)
+  companyName    String         @default("Company")
+  contactPhone   String?
+  contactEmail   String?
+  logoPath       String?
+  status         ApprovalStatus @default(DRAFT)
+  requestedBy    String
+  approvedBy     String?
+
+  // Generated content
+  generatedImage   String?      // base64 or file path
+  generatedImageUrl String?     // public URL (cloudinary etc)
+  linkedinText     String?
+  whatsappText     String?
+  generatedAt      DateTime?
+
+  candidates  Candidate[]
+  jobPostings JobPosting[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model JobPosting {
+  id               String         @id @default(uuid())
+  jobRequirementId String
+  jobRequirement   JobRequirement @relation(fields: [jobRequirementId], references: [id])
+  platform         Platform
+  platformPostId   String?
+  status           PostingStatus  @default(PENDING)
+  postedAt         DateTime?
+  createdAt        DateTime       @default(now())
+}
+
+model RejectedFile {
+  id           String   @id @default(uuid())
+  fileName     String
+  senderNumber String
+  chatId       String
+  reason       String
+  receivedAt   DateTime
+  createdAt    DateTime @default(now())
+}
+
+enum Source {
+  LINKEDIN
+  WHATSAPP
+  EMAIL
+  MANUAL
+}
+
+enum ChatType {
+  PERSONAL
+  GROUP
+}
+
+enum Status {
+  NEW
+  HR_REVIEW
+  TL_REVIEW
+  SELECTED
+  REJECTED
+}
+
+enum ApprovalStatus {
+  DRAFT
+  PENDING
+  GENERATED
+  APPROVED
+  REJECTED
+  POSTED
+}
+
+enum JobType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+}
+
+enum Platform {
+  LINKEDIN
+  WHATSAPP
+  INDEED
+  NAUKRI
+  APNA
+}
+
+enum PostingStatus {
+  PENDING
+  POSTED
+  FAILED
+}

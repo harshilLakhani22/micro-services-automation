@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    font-family: 'Inter', sans-serif;
+    background: #f0ece4;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Decorative asterisks */
+  .deco { position: absolute; color: #c0392b; font-size: 48px; font-weight: 900; line-height: 1; }
+  .deco-tl { top: 30px; left: 30px; }
+  .deco-tr { top: 30px; right: 30px; }
+  .deco-bl { bottom: 30px; left: 30px; }
+  .deco-br { bottom: 30px; right: 30px; }
+  .deco-ml { top: 50%; left: 30px; transform: translateY(-50%); }
+  .deco-mr { top: 50%; right: 30px; transform: translateY(-50%); }
+
+  /* Company logo area */
+  .company-top {
+    text-align: center;
+    padding: 50px 60px 0;
+  }
+
+  .company-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a1a1a;
+  }
+
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    background: #1a1a1a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+  }
+
+  .company-sub {
+    font-size: 13px;
+    font-weight: 500;
+    color: #666;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* Big heading */
+  .big-heading {
+    text-align: center;
+    padding: 30px 80px 20px;
+  }
+
+  .big-heading h1 {
+    font-size: 130px;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -6px;
+    color: #1a1a1a;
+    text-transform: uppercase;
+  }
+
+  /* Job position label */
+  .position-label {
+    text-align: center;
+    margin: 10px 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .position-label .star { color: #1a1a1a; font-size: 28px; }
+
+  .position-label span {
+    font-size: 28px;
+    font-weight: 800;
+    color: #c0392b;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  /* Job details box */
+  .job-box {
+    max-width: 580px;
+    margin: 0 auto 30px;
+    text-align: center;
+  }
+
+  .job-line {
+    padding: 14px 40px;
+    border: 2px solid #d5c8b8;
+    border-radius: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: -2px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .job-line.exp {
+    font-size: 22px;
+    font-weight: 600;
+    color: #444;
+  }
+
+  /* Skills row */
+  .skills-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 100px;
+    margin-bottom: 30px;
+  }
+
+  .skill-pill {
+    background: #1a1a1a;
+    color: #f0ece4;
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Quote */
+  .quote {
+    text-align: center;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    padding: 0 100px;
+    margin-bottom: 20px;
+  }
+
+  /* Contact */
+  .contact-area {
+    text-align: center;
+    padding-bottom: 50px;
+  }
+
+  .contact-area .send-cv {
+    font-size: 17px;
+    color: #666;
+    margin-bottom: 10px;
+  }
+
+  .contact-area .email-box {
+    display: inline-block;
+    border: 2px solid #1a1a1a;
+    border-radius: 100px;
+    padding: 10px 30px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .contact-area .phone {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #666;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="deco deco-tl">✳</div>
+  <div class="deco deco-tr">✳</div>
+  <div class="deco deco-bl">✳</div>
+  <div class="deco deco-br">✳</div>
+
+  <div class="company-top">
+    <div class="company-logo">
+      <div class="logo-icon">▲</div>
+      <div>
+        {{companyName}}
+        <div class="company-sub">Building the future</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="big-heading">
+    <h1>WE'RE<br>HIRING</h1>
+  </div>
+
+  <div class="position-label">
+    <span class="star">✳</span>
+    <span>Job Position</span>
+    <span class="star">✳</span>
+  </div>
+
+  <div class="job-box">
+    <div class="job-line">{{title}}</div>
+    <div class="job-line exp">{{experienceRange}}</div>
+  </div>
+
+  <div class="skills-row">{{skillTags}}</div>
+
+  <div class="quote">"Turn your passion into a profession"</div>
+
+  <div class="contact-area">
+    <div class="send-cv">Send your CV to this email</div>
+    {{contactHtml}}
+  </div>
+</body>
+</html>

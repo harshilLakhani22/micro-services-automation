@@ -1,0 +1,26 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "../../",
+    "noImplicitAny": false,
+    "paths": {
+      "@hr/config": [
+        "../../packages/config/src"
+      ],
+      "@hr/database": [
+        "../../packages/database/src"
+      ],
+      "@hr/types": [
+        "../../packages/types/src"
+      ],
+      "@hr/utils": [
+        "../../packages/utils/src"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "../../packages/*/src"
+  ]
+}
